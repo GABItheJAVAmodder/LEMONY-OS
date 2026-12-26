@@ -38,6 +38,10 @@ mkdir -p "$P/airootfs/etc/systemd/system/multi-user.target.wants"
 ln -sf /etc/systemd/system/lemony-setup.service \
   "$P/airootfs/etc/systemd/system/multi-user.target.wants/lemony-setup.service"
 
+# Lemony desktop (our own code)
+mkdir -p "$P/airootfs/usr/local/bin"
+gcc -O2 -Wall "$ROOT/desktop/lemonydesk.c" -o "$P/airootfs/usr/local/bin/lemonydesk" $(pkg-config --cflags --libs x11 xft)
+
 sed -i -e 's/^iso_name=.*/iso_name="lemonyos"/' \
        -e 's/^iso_publisher=.*/iso_publisher="Lemony OS"/' \
        -e 's/^iso_application=.*/iso_application="Lemony OS Live"/' "$P/profiledef.sh"
@@ -45,6 +49,7 @@ cat >> "$P/profiledef.sh" <<'END'
 file_permissions+=(
   ["/usr/local/bin/lemony"]="0:0:755"
   ["/usr/local/bin/lemony-setup"]="0:0:755"
+  ["/usr/local/bin/lemonydesk"]="0:0:755"
   ["/etc/sudoers.d/wheel"]="0:0:440"
 )
 END

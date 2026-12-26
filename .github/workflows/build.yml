@@ -7,7 +7,7 @@ jobs:
       image: archlinux:latest
       options: --privileged
     steps:
-      - run: pacman -Syu --noconfirm --needed archiso
+      - run: pacman -Syu --noconfirm --needed archiso gcc pkgconf libx11 libxft
       - uses: actions/checkout@v4
       - run: bash iso/build.sh
       - uses: actions/upload-artifact@v4

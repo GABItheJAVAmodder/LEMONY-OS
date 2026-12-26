@@ -21,3 +21,9 @@ unzip
 zip
 htop
 fastfetch
+xorg-server
+xorg-xinit
+libx11
+libxft
+xterm
+ttf-dejavu
