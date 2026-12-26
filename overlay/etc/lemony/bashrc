@@ -1,0 +1,5 @@
+[[ $- == *i* ]] || return
+HISTSIZE=5000; HISTCONTROL=ignoreboth; shopt -s histappend checkwinsize
+[[ -f /usr/share/bash-completion/bash_completion ]] && . /usr/share/bash-completion/bash_completion
+alias ls='ls --color=auto' grep='grep --color=auto'
+PS1='\[\e[1;92m\]\u@\h\[\e[0m\]:\[\e[32m\]\w\[\e[0m\]\$ '

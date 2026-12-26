@@ -1,0 +1,9 @@
+[Unit]
+Description=Lemony OS account setup
+Before=systemd-user-sessions.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/lemony-setup
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

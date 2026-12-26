@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# lemony - safe wrapper around pacman
+set -euo pipefail
+usage(){ printf '%s\n' "Usage: lemony COMMAND" "  help" "  update            (needs internet)" \
+  "  install PACKAGE   name, or a local .pkg.tar.zst file" "  remove PACKAGE" "  search PACKAGE" "  list" "  info PACKAGE"; }
+die(){ echo "lemony: $*" >&2; exit 1; }
+need(){ [[ $# -ge 1 && -n $1 ]] || die "missing package name"; }
+root(){ if [[ $EUID -eq 0 ]]; then "$@"; else sudo "$@"; fi; }
+fail(){ die "failed. Downloading needs internet; see the error above."; }
+cmd=${1:-help}; [[ $# -gt 0 ]] && shift
+case $cmd in
+  help|-h|--help) usage ;;
+  update)  root pacman -Syu || fail ;;
+  install) need "$@"
+    if [[ -f $1 ]]; then root pacman -U -- "$@"; else root pacman -S --needed -- "$@" || fail; fi ;;
+  remove)  need "$@"; root pacman -Rs -- "$@" ;;
+  search)  need "$@"; pacman -Ss -- "$@" || { echo "Nothing in the local database. Installed matches:"; pacman -Qs -- "$@"; } ;;
+  list)    pacman -Q ;;
+  info)    need "$@"; pacman -Qi -- "$@" 2>/dev/null || pacman -Si -- "$@" ;;
+  *)       die "unknown command '$cmd' (try: lemony help)" ;;
+esac

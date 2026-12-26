@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Live-system accounts. TEST passwords: gabi and root use "lemony".
+set -euo pipefail
+id gabi &>/dev/null || useradd -m -G wheel -s /bin/bash gabi
+usermod -s /bin/bash root
+printf 'gabi:lemony\nroot:lemony\n' | chpasswd
+for rc in /home/gabi/.bashrc /root/.bashrc; do
+  grep -qs /etc/lemony/bashrc "$rc" || echo '. /etc/lemony/bashrc' >> "$rc"
+done
+[[ -f /root/.bash_profile ]] || echo '[[ -f ~/.bashrc ]] && . ~/.bashrc' > /root/.bash_profile
+chown gabi:gabi /home/gabi/.bashrc
